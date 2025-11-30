@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Daily Dose</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-wrap{padding:28px}
+    .form-row{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+    input,textarea,select{padding:10px;border-radius:8px;border:1px solid rgba(16,24,40,0.06)}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">Daily<span>Dose</span></div>
+    </div>
+  </header>
+
+  <main class="container admin-wrap">
+    <h1>Admin — Create Article</h1>
+
+    <form id="postForm">
+      <div class="form-row">
+        <label>Title<input name="title" required></label>
+      </div>
+
+      <div class="form-row">
+        <label>Image URL<input name="image"></label>
+      </div>
+
+      <div class="form-row">
+        <label>Category<select name="category">
+          <option>తాజావార్తలు</option>
+          <option>సినిమా</option>
+          <option>క్రీడలు</option>
+          <option>వ్యాపారం</option>
+          <option>హెల్త్/Food</option>
+          <option>వాతావరణం</option>
+          <option>ఎడ్యుకేషన్</option>
+          <option>మూవీ రివ్యూస్</option>
+        </select></label>
+      </div>
+
+      <div class="form-row">
+        <label>Content<textarea name="content" rows="10" required></textarea></label>
+      </div>
+
+      <button type="submit" class="btn">Post </button>
+    </form>
+
+    <div id="preview" style="margin-top:20px"></div>
+  </main>
+
+  <script>
+    document.getElementById('postForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(this);
+      const post = {
+        title: fd.get('title'),
+        image: fd.get('image') || ('https://picsum.photos/800/420?random='+Math.random()),
+        category: fd.get('category'),
+        content: fd.get('content'),
+        createdAt: new Date().toISOString()
+      };
+      const posts = JSON.parse(localStorage.getItem('news_posts') || '[]');
+      posts.unshift(post);
+      localStorage.setItem('news_posts', JSON.stringify(posts));
+
+      const preview = document.getElementById('preview');
+      preview.innerHTML = `
+        <article class="card">
+          <img src="${post.image}">
+          <h2>${post.title}</h2>
+          <p class="muted">${post.category} • just now</p>
+          <p>${post.content.substring(0,500)}...</p>
+        </article>
+      `;
+      this.reset();
+      alert('Post saved locally.');
+    });
+  </script>
+</body>
+</html>

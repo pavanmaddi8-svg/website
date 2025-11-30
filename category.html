@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>కేటగిరీ — Daily Dose</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">Daily<span>Dose</span></div>
+      <nav class="nav">
+        <a href="index.html">హోమ్</a>
+        <a href="index.html">తాజావార్తలు</a>
+      </nav>
+      <button class="mobile-menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding:28px 0">
+    <h1>కేటగిరీ: రాజకీయాలు</h1>
+
+    <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px">
+      <article class="card">
+        <img src="https://picsum.photos/600/350?random=21" alt="">
+        <h3>ఉదాహరణ రాజకీయ వార్త 1</h3>
+        <p class="muted">సంక్షిప్త వివరణ...</p>
+      </article>
+
+      <article class="card">
+        <img src="https://picsum.photos/600/350?random=22" alt="">
+        <h3>ఉదాహరణ రాజకీయ వార్త 2</h3>
+        <p class="muted">సంక్షిప్త వివరణ...</p>
+      </article>
+    </div>
+
+    <div style="margin-top:24px;text-align:center">
+      <button id="loadMore" class="btn">Load more</button>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
